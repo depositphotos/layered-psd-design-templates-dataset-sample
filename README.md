@@ -1,19 +1,3 @@
-<!--
-  DATASET CARD TEMPLATE. Replace every {{PLACEHOLDER}} below, then DELETE THIS COMMENT BEFORE PUBLISHING.
-
-  Placeholders:
-    {{OVERVIEW}}        2-3 sentences: what is in the sample
-    {{USE_CASES}}       Bullet list of model tasks / use cases
-    {{SUBFOLDER_1}}, {{SUBFOLDER_2}}            Names of subfolders inside data/ (add or remove lines as needed)
-    {{SUBFOLDER_1_DESC}}, {{SUBFOLDER_2_DESC}}  One-line description of each subfolder
-    {{FILE_COUNT}}      Total number of image files in data/
-    {{TOTAL_SIZE}}      Total size of data/, e.g. 120 MB
-    {{HF_URL}}          Hugging Face dataset URL
-    {{KAGGLE_URL}}      Kaggle dataset URL
-
-  Rule: delete this comment before publishing.
--->
-
 # DepositPhotos Layered PSD Design Templates Dataset (Sample)
 
 > [!NOTE]
@@ -22,13 +6,17 @@
 
 ## Overview
 
-{{OVERVIEW}}
+A curated sample of 100 layered PSD design templates for social media and marketing from the DepositPhotos library. The templates cover 23 categories, such as Beauty, Holidays & Celebration, Fashion & Style and Travel & Tourism, and 12 formats, such as Facebook ads and covers, Instagram posts and stories, YouTube thumbnails, Pinterest pins, email headers and US posters. Every template comes with a PNG preview, a title, keywords, its category, format and canvas size.
 
 All assets are reviewed by DepositPhotos moderation.
 
 **Use cases:**
 
-{{USE_CASES}}
+- Graphic design and layout generation
+- Layer-aware image editing and decomposition
+- Template, category and format classification
+- Design captioning and image-to-text models
+- Text-to-design and other generative models
 
 ## Dataset structure
 
@@ -38,30 +26,34 @@ All assets are reviewed by DepositPhotos moderation.
 ├── LICENSE.md
 ├── metadata.csv
 └── data/
-    ├── {{SUBFOLDER_1}}/    # {{SUBFOLDER_1_DESC}}
-    └── {{SUBFOLDER_2}}/    # {{SUBFOLDER_2_DESC}}
+    ├── psd/         # 100 layered PSD templates, <template_id>.psd
+    └── previews/    # PNG preview of each template, <template_id>.png
 ```
 
-- Number of files: {{FILE_COUNT}}
-- Total size: {{TOTAL_SIZE}}
+- Number of files: 200 (100 PSD templates and 100 PNG previews)
+- Total size: 0.9 GB
 
 ## Metadata fields
 
-`metadata.csv` has one row per image.
+`metadata.csv` has one row per template.
 
 | Column | Description |
 |---|---|
-| `file_name` | Path to the image relative to `metadata.csv`, e.g. `data/{{SUBFOLDER_1}}/123456789.jpg` |
-| `deposit_item_id` | DepositPhotos item ID |
-| `description` | Item description |
-| `title` | Item title |
+| `file_name` | Path to the PSD file relative to `metadata.csv`, e.g. `data/psd/5b7162e61cc8aa54295e9a25.psd` |
+| `deposit_item_id` | DepositPhotos item ID (empty: the templates are identified by `template_id`) |
+| `description` | Item description (empty for this sample) |
+| `title` | Template title |
 | `keywords` | Keywords describing the item |
-| `type` | Item type (e.g. photo) |
-| `height` | Image height in pixels |
-| `width` | Image width in pixels |
-| `extension` | File extension, e.g. `jpg` |
+| `type` | Item type (`template`) |
+| `height` | Canvas height in pixels |
+| `width` | Canvas width in pixels |
+| `extension` | File extension (`psd`) |
 | `available_for_ai_training` | Whether the item is licensed for AI training |
-| `user_id` | DepositPhotos contributor ID |
+| `user_id` | DepositPhotos contributor ID (empty for this sample) |
+| `template_id` | Template ID, also the file name of the PSD and its preview |
+| `category` | Theme of the template, e.g. `Travel & Tourism` |
+| `format` | Target placement, e.g. `Facebook AD`, `Instagram Story`, `Poster US` |
+| `preview_file` | Path to the PNG preview, e.g. `data/previews/5b7162e61cc8aa54295e9a25.png` |
 
 ## Explore the sample
 
@@ -77,23 +69,23 @@ df = pd.read_csv("metadata.csv")
 print(df.head())
 
 row = df.iloc[0]
-image = Image.open(row["file_name"])
-print(row["title"], image.size)
+preview = Image.open(row["preview_file"])
+print(row["title"], row["format"], preview.size)
 ```
 
-With Hugging Face `datasets`:
+To work with the layers, open the PSD with a library such as [psd-tools](https://github.com/psd-tools/psd-tools):
 
 ```python
-from datasets import load_dataset
+from psd_tools import PSDImage
 
-ds = load_dataset("imagefolder", data_dir=".")
-print(ds["train"][0])
+psd = PSDImage.open(row["file_name"])
+for layer in psd:
+    print(layer.name, layer.kind)
 ```
 
 ## Also available on
 
-- Hugging Face: {{HF_URL}}
-- Kaggle: {{KAGGLE_URL}}
+- Hugging Face: https://huggingface.co/datasets/Depositphotos/Layered_PSD_design_templates
 
 ## License
 
