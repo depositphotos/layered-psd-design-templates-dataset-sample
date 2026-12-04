@@ -2,8 +2,6 @@
   DATASET CARD TEMPLATE. Replace every {{PLACEHOLDER}} below, then DELETE THIS COMMENT BEFORE PUBLISHING.
 
   Placeholders:
-    {{DATASET_NAME}}    Human-readable dataset name, e.g. Traffic
-    {{REPO_NAME}}       This repository's name, e.g. traffic-dataset-sample (used in the UTM link)
     {{OVERVIEW}}        2-3 sentences: what is in the sample
     {{USE_CASES}}       Bullet list of model tasks / use cases
     {{SUBFOLDER_1}}, {{SUBFOLDER_2}}            Names of subfolders inside data/ (add or remove lines as needed)
@@ -16,11 +14,11 @@
   Rule: delete this comment before publishing.
 -->
 
-# DepositPhotos {{DATASET_NAME}} Dataset (Sample)
+# DepositPhotos Layered PSD Design Templates Dataset (Sample)
 
 > [!NOTE]
 > This is a free sample of a larger commercially licensed dataset. Need the full dataset or a custom collection?
-> [Get the full dataset](https://depositphotos.com/ai-training-data/image-datasets/?utm_source=github&utm_medium=dataset_sample&utm_campaign={{REPO_NAME}}) or contact us at datasets@vista.com.
+> [Get the full dataset](https://depositphotos.com/ai-training-data/image-datasets/?utm_source=github&utm_medium=dataset_sample&utm_campaign=layered-psd-design-templates-dataset-sample) or contact us at datasets@vista.com.
 
 ## Overview
 
